@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard </title>
+  <!-- ============== Styles ============= -->
+  <link rel="stylesheet" href="dashboard trial 2.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+
+</head>
+
+<body>
+  <a href="#maincontent" class="skip-link">Skip to main content</a>
+  <!-- ============== navigation ============= -->
+  <div class="container">
+    <div class="navigation" id="main-nav" role="navigation" aria-label="Main navigation">
+      <ul role="menu">
+        <div class="sidebar-header">
+          <h2>Dashboard</h2>
+        </div>
+        <li>
+          <a href="#">
+            <span class="icon"><ion-icon name="home-outline"></ion-icon></span>
+            <span class="title">Home</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#" id="paymentsNavLink" role="menuitem" aria-haspopup="false" aria-expanded="false">
+            <span class="icon"><ion-icon name="card-outline"></ion-icon></span>
+            <span class="title">Payments</span>
+            <span id="paymentsBadge" class="nav-badge" role="status" aria-live="polite" aria-atomic="true"
+              aria-hidden="true" aria-label="No pending payments"
+              style="margin-left:8px;background:#f44336;color:#fff;padding:3px 8px;border-radius:12px;font-size:12px;">
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="icon"><ion-icon name="settings-outline"></ion-icon></span>
+            <span class="title">Settings</span>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <span class="icon"><ion-icon name="log-out-outline"></ion-icon></span>
+            <span class="title">Sign Out</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+
+
+    <!-- ============== main ============= -->
+    <div class="main" id="maincontent">
+      <div class="topbar">
+        <button class="toggle" id="navToggle" aria-expanded="true" aria-controls="main-nav"
+          aria-label="Toggle navigation">
+          <ion-icon name="menu-outline"></ion-icon>
+        </button>
+
+        <div class="brand">
+          <img id="brandLogo" class="logo-preview" src="" alt="Company logo"
+            style="display:none; height:36px; margin-right:8px;">
+          <span id="brandName" class="brand-name"></span>
+        </div>
+
+        <div class="search">
+          <label>
+            <input type="text" placeholder="Search here">
+            <ion-icon name="search-outline">
+            </ion-icon>
+
+          </label>
+        </div>
+
+        <div class="user"></div>
+      </div>
+      <!-- Dashboard Content -->
+     <div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="icon-box green-icon">
+      <ion-icon name="cash-outline"></ion-icon>
+    </div>
+    <span class="kpi-label">Balance</span>
+    <span class="kpi-value">KES 2,450</span>
+  </div>
+
+  <div class="kpi-card">
+    <div class="icon-box orange-icon">
+      <ion-icon name="flash-outline"></ion-icon>
+    </div>
+    <span class="kpi-label">Current Reading</span>
+    <span class="kpi-value">1,350 kWh</span>
+  </div>
+
+  <div class="kpi-card">
+    <div class="icon-box red-icon">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+    </div>
+    <span class="kpi-label">Arrears</span>
+    <span class="kpi-value arrears-text">KES 750</span>
+  </div>
+</div>
+        <!-- Readings Tab -->
+        <div class="tab-content" id="readings">
+          <div class="statement-table-wrapper">
+            <table class="statement-table">
+              <thead>
+                <tr>
+                  <th>Previous Reading</th>
+                  <th>Current Reading</th>
+                  <th>Date Billed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1200 kWh</td>
+                  <td>1350 kWh</td>
+                  <td>2025-01-10</td>
+                </tr>
+                <tr>
+                  <td>1100 kWh</td>
+                  <td>1200 kWh</td>
+                  <td>2024-12-10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      
+
+
+
+
+
+
+
+
+      <!-- Statement Readings & Payments -->
+      <div class="statement-card" id="statements">
+        <h3>Statement Readings</h3>
+        <div class="statement-actions">
+          <button class="btn" id="refreshStatements">Refresh</button>
+          <button class="btn" id="downloadCsv">Download CSV</button>
+        </div>
+        <!-- Pending payments quick view -->
+        <div class="pending-panel" id="pendingPanel" aria-live="polite" aria-atomic="true">
+          <h4>Top pending payments</h4>
+          <div id="pendingList" class="pending-list">
+            <em>No pending payments</em>
+          </div>
+        </div>
+        <div class="statement-table-wrapper">
+          <table class="statement-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="statementBody">
+              <!-- Statements will be loaded dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+
+
+
+      <!-- Payment Modal -->
+      <div class="modal" id="paymentModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal-header">
+            <h3 id="modalTitle">Make Payment</h3>
+            <button class="modal-close" id="modalClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="paymentForm">
+              <input type="hidden" id="stmtId" name="stmtId">
+              <label for="selectStmt">Select Statement (optional)</label>
+              <select id="selectStmt">
+                <option value="">-- Select a statement --</option>
+              </select>
+
+              <label for="stmtDesc">Description</label>
+              <input type="text" id="stmtDesc" readonly>
+
+              <label for="stmtAmount">Amount</label>
+              <input type="number" id="stmtAmount" name="amount" required step="0.01" min="0.01" max="1000000"
+                placeholder="Enter amount">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" required>
+                <option value="">Choose method</option>
+                <option value="card">Card</option>
+                <option value="mpesa">M-Pesa</option>
+              </select>
+
+              <label for="paymentRef">Reference</label>
+              <input type="text" id="paymentRef" placeholder="Card number or account">
+              <small id="paymentHelper" class="muted" style="display:block;margin-top:6px;">For M-Pesa enter the
+                customer's phone number in international format (e.g., 2547...)</small>
+
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button class="btn btn-outline" type="button" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" type="submit" id="modalPay">Pay</button>
+              </div>
+            </form>
+            <div id="paymentMessage" class="muted" style="display:none;margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Network Map -->
+      <div class="map-card" id="network-map">
+        <h3>Network Map</h3>
+        <div class="map-filters" role="group" aria-label="Map filters">
+          <button class="btn btn-small map-filter active" data-filter="all">All</button>
+          <button class="btn btn-small map-filter" data-filter="pending">Pending</button>
+          <button class="btn btn-small map-filter" data-filter="overdue">Overdue</button>
+          <button class="btn btn-small map-filter" data-filter="paid">Paid</button>
+        </div>
+        <div class="map-controls" role="toolbar" aria-label="Map controls">
+          <button id="toggleClustering" aria-pressed="true">Clustering: On</button>
+        </div>
+        <div id="map"></div>
+      </div>
+
+      <!-- Settings Modal -->
+      <div class="modal" id="settingsModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+          <div class="modal-header">
+            <h3 id="settingsTitle">Settings</h3>
+            <button class="modal-close" id="settingsClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="settingsForm">
+              <label for="companyName">Company name</label>
+              <input id="companyName" type="text" placeholder="Company name">
+
+              <label for="companyLogo">Company logo</label>
+              <input id="companyLogo" type="file" accept="image/*">
+              <img id="companyLogoPreview" class="logo-preview" alt="Logo preview" style="display:none;" />
+
+              <label for="language">Language</label>
+              <select id="language">
+                <option value="en">English</option>
+                <option value="sw">Swahili</option>
+                <option value="fr">French</option>
+              </select>
+
+              <label for="timezone">Timezone</label>
+              <select id="timezone">
+                <option value="Africa/Nairobi">Africa/Nairobi</option>
+                <option value="UTC">UTC</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="America/New_York">America/New_York</option>
+              </select>
+
+              <label for="notifyEmail">Email notifications</label>
+              <select id="notifyEmail">
+                <option value="all">All notifications</option>
+                <option value="critical">Only critical</option>
+                <option value="none">None</option>
+              </select>
+
+              <label for="accent">Accent</label>
+              <select id="accent">
+                <option value="default">Default (orange → green)</option>
+                <option value="green">Green dominant</option>
+                <option value="orange">Orange dominant</option>
+              </select>
+
+              <label for="mapZoom">Map default zoom</label>
+              <input id="mapZoom" type="number" min="5" max="18" value="11">
+
+              <label for="pendingTopCount">Top pending payments to show</label>
+              <input id="pendingTopCount" type="number" min="1" max="20" value="3">
+              <div class="muted" style="font-size:12px;margin-bottom:8px;">How many pending items to display in the
+                Top pending payments panel.</div>
+
+              <label for="changePw">Change password</label>
+              <input id="password" type="password" placeholder="New password">
+              <input id="passwordConfirm" type="password" placeholder="Confirm password">
+
+              <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+                <button class="btn btn-outline" type="button" id="settingsCancel">Cancel</button>
+                <button class="btn btn-primary" type="submit" id="settingsSave">Save</button>
+              </div>
+            </form>
+            <div id="settingsMessage" class="muted" style="display:none;margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    
+
+  <!--==========scripts===========-->
+
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+
+  <script>
+    document?.addEventListener("DOMContentLoaded", function () {
+      const btn = document.getElementById("someId");
+
+      if (btn) {
+        btn?.addEventListener("click", function () {
+          console.log("Button clicked");
+        });
+      } else {
+        console.log("Element not found: someId");
+      }
+    });
+
+    // Leaflet map + clustering + filters
+    let map = null;
+    try {
+      map = L.map('map').setView([-1.286389, 36.817223], 11);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+      window._markerCluster = L.markerClusterGroup();
+      map.addLayer(window._markerCluster);
+      window._stmtMarkers = [];
+
+      function applyMapFilter(filter) {
+        if (!window._markerCluster) return;
+        window._markerCluster.clearLayers();
+        window._stmtMarkers.forEach(item => {
+          const status = (item.status || '').toString().toLowerCase();
+          if (filter === 'all' || status === filter) window._markerCluster.addLayer(item.marker);
+        });
+      }
+
+      document.querySelectorAll('.map-filter').forEach(btn => {
+        btn?.addEventListener('click', function () {
+          document.querySelectorAll('.map-filter').forEach(x => x.classList.remove('active'));
+          this.classList.add('active');
+          applyMapFilter(this.dataset.filter);
+        });
+      });
+
+      function onMarkerClick(id) {
+        const row = document.querySelector(`tr[data-id="${id}"]`);
+        if (!row) return;
+        row.classList.add('highlight');
+        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => row.classList.remove('highlight'), 4000);
+      }
+    } catch (e) { console.warn('Map init failed', e); }
+
+    // Map clustering control
+    window._clusterEnabled = true;
+    function setClusteringEnabled(enabled) {
+      window._clusterEnabled = !!enabled;
+      const btn = document.getElementById('toggleClustering');
+      if (btn) { btn.setAttribute('aria-pressed', String(enabled)); btn.classList.toggle('active', !!enabled); btn.textContent = 'Clustering: ' + (enabled ? 'On' : 'Off'); }
+      try {
+        if (!window._stmtMarkers) return;
+        // clear both cluster and map
+        if (window._markerCluster) window._markerCluster.clearLayers();
+        if (window._plainMarkers) { window._plainMarkers.forEach(m => m.remove()); window._plainMarkers = []; }
+        window._stmtMarkers.forEach(item => {
+          if (!item || !item.marker) return;
+          if (window._clusterEnabled) {
+            window._markerCluster.addLayer(item.marker);
+          } else {
+            item.marker.addTo(map);
+            window._plainMarkers = window._plainMarkers || [];
+            window._plainMarkers.push(item.marker);
+          }
+        });
+      } catch (e) { console.warn('Clustering toggle error', e); }
+    }
+    const toggleBtn = document.getElementById('toggleClustering');
+    if (toggleBtn) toggleBtn?.addEventListener('click', function () { setClusteringEnabled(!window._clusterEnabled); });
+
+    // focus trap utility
+    function createFocusTrap(modal) {
+      const FOCUSABLE = 'a[href], area[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      let prev = document.activeElement;
+      function refresh() {
+        const els = Array.from(modal.querySelectorAll(FOCUSABLE)).filter(el => el.offsetParent !== null);
+        return els;
+      }
+      function keyHandler(e) {
+        if (e.key === 'Tab') {
+          const els = refresh(); if (els.length === 0) { e.preventDefault(); return; }
+          const first = els[0]; const last = els[els.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+        if (e.key === 'Escape') {
+          // close whichever modal is open (the closest)
+          if (modal.classList.contains('show')) { modal.classList.remove('show'); modal.setAttribute('aria-hidden', 'true'); if (modal._onClose) modal._onClose(); }
+        }
+      }
+      return {
+        activate() { modal?.addEventListener('keydown', keyHandler); const els = refresh(); if (els[0]) els[0].focus(); },
+        deactivate() { modal.removeEventListener('keydown', keyHandler); try { if (prev && prev.focus) prev.focus(); } catch (e) { } }
+      };
+    }
+    // Payment modal & actions
+    const modal = document.getElementById('paymentModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalCancel = document.getElementById('modalCancel');
+    const newPaymentBtn = document.getElementById('newPaymentBtn');
+    const selectStmt = document.getElementById('selectStmt');
+    const paymentForm = document.getElementById('paymentForm');
+    const paymentMessage = document.getElementById('paymentMessage');
+
+    // Settings modal elements
+    const settingsModal = document.getElementById('settingsModal');
+    const settingsClose = document.getElementById('settingsClose');
+    const settingsCancel = document.getElementById('settingsCancel');
+    const settingsForm = document.getElementById('settingsForm');
+    const settingsMessage = document.getElementById('settingsMessage');
+    const companyName = document.getElementById('companyName');
+    const notifyEmail = document.getElementById('notifyEmail');
+    const accentSel = document.getElementById('accent');
+    const mapZoom = document.getElementById('mapZoom');
+    const pendingTopCount = document.getElementById('pendingTopCount');
+    const pw = document.getElementById('password');
+    const pwConfirm = document.getElementById('passwordConfirm');
+    const companyLogo = document.getElementById('companyLogo');
+    const companyLogoPreview = document.getElementById('companyLogoPreview');
+    const languageSel = document.getElementById('language');
+    const timezoneSel = document.getElementById('timezone');
+    const brandLogo = document.getElementById('brandLogo');
+    const brandNameEl = document.getElementById('brandName');
+    const liveRegion = document.getElementById('liveRegion');
+    const userEl = document.querySelector('.user');
+
+    // --- Authentication helpers: read token/user and attach auth header to API calls ---
+    function getAuthToken() { return sessionStorage.getItem('authToken') || localStorage.getItem('authToken'); }
+    function getAuthUser() { try { const u = sessionStorage.getItem('authUser') || localStorage.getItem('authUser'); return u ? JSON.parse(u) : null; } catch (e) { return null; } }
+    function logout() { try { localStorage.removeItem('authToken'); localStorage.removeItem('authUser'); sessionStorage.removeItem('authToken'); sessionStorage.removeItem('authUser'); } catch (e) { } window.location.href = '../login/log in page html.html'; }
+    window.logout = logout; // expose for other handlers
+
+    // Wrap fetch so same-origin /api/* calls include Bearer token when present
+    (function () { const _fetch = window.fetch; window.fetch = function (url, opts) { if (typeof url === 'string' && url.indexOf('/api/') === 0) { opts = Object.assign({}, opts); opts.headers = Object.assign({}, opts.headers || {}); const t = getAuthToken(); if (t) opts.headers['Authorization'] = 'Bearer ' + t; } return _fetch.call(this, url, opts); }; })();
+
+    // Render user UI in topbar
+    function renderAuthUI() { if (!userEl) return; const u = getAuthUser(); if (u) { userEl.innerHTML = `<span class="user-name" style="margin-right:10px;">${u.name || u.username}</span><button id="logoutBtn" class="btn">Sign out</button>`; const b = document.getElementById('logoutBtn'); if (b) b?.addEventListener('click', function () { if (confirm('Sign out?')) logout(); }); } else { userEl.innerHTML = `<a href="../login/log in page html.html" class="btn">Sign in</a>`; } }
+    renderAuthUI();
+
+    // Embed default company logo as base64 data URL ✅
+    (function applyEmbeddedLogo() {
+      // Data URL generated from dashboard\view.jpg (embedded to avoid external file dependency)
+      const defaultLogoDataUrl = 'data:image/jpeg;base64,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';
+      try {
+        if (brandLogo && !brandLogo.src) { brandLogo.src = defaultLogoDataUrl; brandLogo.style.display = 'block'; }
+        if (companyLogoPreview && !companyLogoPreview.src) { companyLogoPreview.src = defaultLogoDataUrl; companyLogoPreview.style.display = 'block'; }
+      } catch (e) { }
+    })();
+
+    // users/messages modals
+    const usersModal = document.getElementById('usersModal');
+    const usersClose = document.getElementById('usersClose');
+    const usersCancel = document.getElementById('usersCancel');
+    const usersForm = document.getElementById('usersForm');
+    const usersList = document.getElementById('usersList');
+
+    const messagesModal = document.getElementById('messagesModal');
+    const messagesClose = document.getElementById('messagesClose');
+    const messagesCancel = document.getElementById('messagesCancel');
+    const messagesForm = document.getElementById('messagesForm');
+    const messagesList = document.getElementById('messagesList');
+
+    // Payment helpers: adjust behavior for M-Pesa (STK Push)
+    const paymentMethodEl = document.getElementById('paymentMethod');
+    const paymentRefEl = document.getElementById('paymentRef');
+    const paymentHelperEl = document.getElementById('paymentHelper');
+    const modalPayBtn = document.getElementById('modalPay');
+
+    if (paymentMethodEl) {
+      paymentMethodEl?.addEventListener('change', function () {
+        if (this.value === 'mpesa') {
+          paymentRefEl.placeholder = 'Enter phone number (e.g., 2547...)';
+          paymentRefEl.inputMode = 'numeric';
+          paymentHelperEl.textContent = 'For M-Pesa, enter the customer phone number. A STK Push will be sent to that phone.';
+          modalPayBtn.textContent = 'Send STK Push';
+        } else {
+          paymentRefEl.placeholder = 'Card number or account';
+          paymentRefEl.inputMode = 'text';
+          paymentHelperEl.textContent = '';
+          modalPayBtn.textContent = 'Pay';
+        }
+      });
+    }
+
+    function openModal({ id = '', desc = '', amount = '', mode = 'pay' } = {}) {
+      document.getElementById('stmtId').value = id;
+      document.getElementById('stmtDesc').value = desc;
+      document.getElementById('stmtAmount').value = amount;
+      paymentMessage.style.display = 'none';
+      document.getElementById('modalPay').style.display = mode === 'pay' ? 'inline-block' : 'none';
+      document.getElementById('modalTitle').textContent = mode === 'pay' ? 'Make Payment' : 'View Statement';
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      // focus trap
+      if (modal._trap) modal._trap.deactivate();
+      modal._trap = createFocusTrap(modal);
+      modal._trap.activate();
+    }
+
+    function closeModal() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      paymentForm.reset();
+      selectStmt.innerHTML = '<option value="">-- Select a statement --</option>';
+      modal._userId = null;
+      if (modal._trap) { modal._trap.deactivate(); modal._trap = null; }
+    }
+
+    modalClose?.addEventListener('click', closeModal);
+    modalCancel?.addEventListener('click', closeModal);
+
+    // Populate select with pending/overdue statements
+    function populateSelect() {
+      selectStmt.innerHTML = '<option value="">-- Select a statement --</option>';
+      document.querySelectorAll('.statement-table tbody tr').forEach(row => {
+        const id = row.getAttribute('data-id');
+        const statusText = row.querySelector('.status-cell').textContent.trim().toLowerCase();
+        if (statusText.includes('pending') || statusText.includes('overdue')) {
+          const desc = row.children[1].textContent.trim();
+          const amount = row.children[2].textContent.trim();
+          const opt = document.createElement('option');
+          opt.value = id;
+          opt.textContent = `${desc} — ${amount}`;
+          opt.dataset.desc = desc;
+          opt.dataset.amount = amount;
+          selectStmt.appendChild(opt);
+        }
+      });
+    }
+
+    selectStmt?.addEventListener('change', function () {
+      const opt = this.selectedOptions[0];
+      if (opt && opt.value) {
+        document.getElementById('stmtId').value = opt.value;
+        document.getElementById('stmtDesc').value = opt.dataset.desc || '';
+        document.getElementById('stmtAmount').value = opt.dataset.amount || '';
+      } else {
+        document.getElementById('stmtId').value = '';
+        document.getElementById('stmtDesc').value = '';
+        document.getElementById('stmtAmount').value = '';
+      }
+    });
+
+    // Handle New Payment button
+    newPaymentBtn?.addEventListener('click', function () {
+      populateSelect();
+      openModal({ mode: 'pay' });
+    });
+
+    // Attach handlers to existing pay/view buttons
+    function attachRowHandlers() {
+      document.querySelectorAll('.btn-pay').forEach(btn => {
+        btn.onclick = function () {
+          const id = this.dataset.id;
+          const row = document.querySelector(`tr[data-id="${id}"]`);
+          const desc = row.children[1].textContent.trim();
+          const amount = row.children[2].textContent.trim();
+          openModal({ id, desc, amount, mode: 'pay' });
+        }
+      });
+      document.querySelectorAll('.btn-view').forEach(btn => {
+        btn.onclick = function () {
+          const id = this.dataset.id;
+          const row = document.querySelector(`tr[data-id="${id}"]`);
+          const desc = row.children[1].textContent.trim();
+          const amount = row.children[2].textContent.trim();
+          openModal({ id, desc, amount, mode: 'view' });
+        }
+      });
+    }
+
+    attachRowHandlers();
+
+    // Helper: accessible announcement via live region
+    function showToast(message, type = 'info') {
+      // Simplified: announce through the live region for accessibility
+      try { if (liveRegion) { liveRegion.textContent = message; } } catch (e) { }
+      console.log('Notice:', message);
+    }
+
+    async function fetchStatements(userId) {
+      try {
+        const url = new URL('http://localhost:4000/api/statements');
+        if (userId) url.searchParams.set('userId', userId);
+        const res = await fetch(url.toString());
+        if (!res.ok) throw new Error('Failed');
+        const data = await res.json(); renderStatements(data);
+      } catch (e) { console.warn('Could not load statements, falling back to local table.'); }
+    }
+
+    function renderStatements(list) {
+      const tbody = document.getElementById('statementBody'); tbody.innerHTML = '';
+      // remove existing markers from map/cluster
+      if (window._stmtMarkers && Array.isArray(window._stmtMarkers)) { window._stmtMarkers.forEach(item => { try { if (item.marker && item.marker.remove) item.marker.remove(); } catch (e) { } }); }
+      window._stmtMarkers = [];
+      if (window._markerCluster) window._markerCluster.clearLayers();
+      // clear any plain markers
+      if (window._plainMarkers && Array.isArray(window._plainMarkers)) { window._plainMarkers.forEach(m => { try { if (m && m.remove) m.remove(); } catch (e) { } }); window._plainMarkers = []; }
+
+      list.forEach(s => {
+        const tr = document.createElement('tr'); tr.setAttribute('data-id', s.id); tr.setAttribute('data-user-id', s.userId || '');
+        tr.innerHTML = `<td>${s.date}</td><td>${s.description}</td><td>${s.amount}</td><td class="status-cell">${s.status === 'Paid' ? '<span class="status-paid">Paid</span>' : s.status === 'Overdue' ? '<span class="status-overdue">Overdue</span>' : '<span class="status-pending">Pending</span>'}</td><td>${s.status !== 'Paid' ? `<button class="btn btn-small btn-pay" data-id="${s.id}" aria-label="Pay ${s.description} — ${s.amount}" title="Pay ${s.description} — ${s.amount}">Pay</button>` : ''} <button class="btn btn-small btn-view" data-id="${s.id}">View</button></td>`;
+        tbody.appendChild(tr);
+
+        // add marker to map & clustering
+        if (s.lat && s.lng && typeof L !== 'undefined') {
+          try {
+            const marker = L.marker([s.lat, s.lng]).bindPopup(`<strong>${s.description}</strong><br>${s.amount}`).on('click', () => onMarkerClick(s.id));
+            // store marker and metadata
+            window._stmtMarkers.push({ marker: marker, status: (s.status || '').toString().toLowerCase(), id: s.id, userId: s.userId || '', lat: s.lat, lng: s.lng });
+            if (window._clusterEnabled) {
+              if (window._markerCluster) window._markerCluster.addLayer(marker);
+            } else {
+              marker.addTo(map);
+              window._plainMarkers = window._plainMarkers || [];
+              window._plainMarkers.push(marker);
+            }
+          } catch (e) { console.warn('Marker failed', e); }
+        }
+      });
+      attachRowHandlers();
+      // update payments badge (pending/overdue statements)
+      updatePaymentsBadge();
+      // update pending list
+      renderPendingList(list);
+    }
+
+    function updatePaymentsBadge() {
+      const badge = document.getElementById('paymentsBadge'); if (!badge) return;
+      const rows = Array.from(document.querySelectorAll('#statementBody tr'));
+      let count = 0; rows.forEach(r => { const s = r.querySelector('.status-cell'); if (!s) return; const txt = s.textContent.toLowerCase(); if (txt.includes('pending') || txt.includes('overdue')) count++; });
+      if (count > 0) {
+        badge.textContent = String(count);
+        badge.setAttribute('aria-hidden', 'false');
+        badge.setAttribute('aria-label', `${count} pending payments`);
+        // announce change for screen reader users
+        if (liveRegion) liveRegion.textContent = `${count} pending payments`;
+      } else {
+        badge.textContent = '';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.setAttribute('aria-label', 'No pending payments');
+      }
+    }
+
+    function getTopPendingCount() {
+      if (window._topPendingCount) return Number(window._topPendingCount) || 3;
+      try { const saved = JSON.parse(localStorage.getItem('dashboardSettings') || '{}'); const v = saved.pendingTopCount || 3; window._topPendingCount = Number(v); return Number(v); } catch (e) { return 3; }
+    }
+
+    function renderPendingList(list) {
+      const pending = (list || Array.from(document.querySelectorAll('#statementBody tr')).map(r => ({ id: r.getAttribute('data-id'), date: r.children[0].textContent, description: r.children[1].textContent, amount: r.children[2].textContent, status: r.children[3].textContent.trim() }))).filter(s => s.status.toLowerCase().includes('pending') || s.status.toLowerCase().includes('overdue'));
+      const topN = getTopPendingCount();
+      const top = pending.slice(0, topN);
+      const wrap = document.getElementById('pendingList'); if (!wrap) return;
+      wrap.innerHTML = '';
+      if (top.length === 0) { wrap.innerHTML = '<em>No pending payments</em>'; return; }
+      top.forEach(s => {
+        const div = document.createElement('div'); div.className = 'pending-item';
+        div.innerHTML = `<div><div><strong>${s.description}</strong></div><div class="muted">${s.amount} • ${s.date}</div></div><div><button class="btn btn-small btn-pay" data-id="${s.id}" aria-label="Pay ${s.description} — ${s.amount}" title="Pay ${s.description} — ${s.amount}">Pay</button></div>`;
+        wrap.appendChild(div);
+      });
+      // attach handlers for the newly created pay buttons
+      wrap.querySelectorAll('.btn-pay').forEach(b => { b?.addEventListener('click', function () { const id = this.dataset.id; const row = document.querySelector(`tr[data-id="${id}"]`); if (row) { const desc = row.children[1].textContent.trim(); const amount = row.children[2].textContent.trim(); openModal({ id, desc, amount, mode: 'pay' }); } }); });
+    }
+
+
+    // Payment submit now supports M-Pesa STK Push and regular payments
+    paymentForm?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const id = document.getElementById('stmtId').value;
+      const method = document.getElementById('paymentMethod').value;
+      const ref = document.getElementById('paymentRef').value.trim();
+      if (!method) { paymentMessage.style.display = 'block'; paymentMessage.textContent = 'Please choose a payment method.'; return; }
+      const payBtn = document.getElementById('modalPay');
+      payBtn.disabled = true;
+      paymentMessage.style.display = 'block';
+      paymentMessage.textContent = method === 'mpesa' ? 'Sending STK Push...' : 'Processing payment...';
+
+      try {
+        if (method === 'mpesa') {
+          // simple phone validation
+          const phone = ref.replace(/\D/g, '');
+          if (!phone || phone.length < 9) { paymentMessage.textContent = 'Enter a valid phone number for M-Pesa.'; payBtn.disabled = false; return; }
+          const payload = { statementId: id || null, userId: modal._userId || null, amount: document.getElementById('stmtAmount').value, phone };
+          const res = await fetch('http://localhost:4000/api/mpesa/stkpush', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error('STK Push failed');
+          const data = await res.json();
+          paymentMessage.textContent = 'STK Push sent. Waiting for customer to complete...';
+          // poll payments for status change
+          const paymentId = data.id;
+          const start = Date.now();
+          let completed = false;
+          while (Date.now() - start < 30000) {
+            await new Promise(r => setTimeout(r, 1500));
+            try {
+              const ps = await fetch('http://localhost:4000/api/payments');
+              if (ps.ok) { const list = await ps.json(); const p = list.find(x => x.id === paymentId); if (p && (p.status === 'COMPLETED' || p.status === 'SUCCESS')) { completed = true; break; } }
+            } catch (e) { }
+          }
+          if (completed) {
+            paymentMessage.textContent = 'Payment completed.';
+            showToast('M-Pesa payment completed', 'success');
+            await fetchStatements(modal._userId); await fetchstatements();
+          } else {
+            paymentMessage.textContent = 'Payment not completed in time.';
+            showToast('STK Push timed out', 'error');
+          }
+
+        } else {
+          const payload = { statementId: id || null, userId: modal._userId || null, amount: document.getElementById('stmtAmount').value, method, reference: ref };
+          const res = await fetch('http://localhost:4000/api/payments', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error('Payment failed');
+          paymentMessage.textContent = 'Payment successful.';
+          showToast('Payment successful', 'success');
+          await fetchStatements(modal._userId); await fetchstatements();
+        }
+      } catch (err) {
+        paymentMessage.textContent = (method === 'mpesa') ? 'STK Push failed.' : 'Payment failed.';
+        showToast((method === 'mpesa') ? 'STK Push failed' : 'Payment failed', 'error');
+      } finally { payBtn.disabled = false; setTimeout(() => { closeModal(); modal._userId = null; }, 800); }
+    });
+
+    // Refresh will re-attach handlers (useful if rows change dynamically)
+    document.getElementById('refreshStatements')?.addEventListener('click', function () {
+      fetchStatements(); fetchStatements(); populateSelect();
+      showToast('Statements refreshed');
+    });
+
+    // Download CSV
+    document.getElementById('downloadCsv')?.addEventListener('click', function () {
+      const rows = Array.from(document.querySelectorAll('#statementBody tr'));
+      const csv = ['Date,Description,Amount,Status'];
+      rows.forEach(r => {
+        const cols = r.querySelectorAll('td');
+        if (r.style.display === 'none') return; // skip hidden
+        const row = [cols[0].textContent.trim(), '"' + cols[1].textContent.trim().replace(/"/g, '""') + '"', cols[2].textContent.trim(), cols[3].textContent.trim()];
+        csv.push(row.join(','));
+      });
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'statements.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('CSV downloaded');
+    });
+
+    // Sidebar links: Settings, Users, Messages, Sign Out
+    const navLinks = document.querySelectorAll('.navigation ul li a');
+    navLinks.forEach(a => {
+      const titleEl = a.querySelector('.title');
+      if (!titleEl) return;
+      const t = titleEl.textContent.trim().toLowerCase();
+
+      if (t === 'payments') {
+        a?.addEventListener('click', function (e) {
+          e.preventDefault();
+          const flyout = document.getElementById('paymentsFlyout');
+          const link = document.getElementById('paymentsNavLink');
+          if (!flyout || !link) return;
+          const isOpen = flyout.classList.contains('show');
+          if (isOpen) { closeFlyout(); }
+          else { openFlyout(); }
+        });
+      }
+
+      // Payments link behaviour now opens the New Payment modal directly
+      if (t === 'payments') {
+        a?.addEventListener('click', function (e) { e.preventDefault(); populateSelect(); openModal({ mode: 'pay' }); });
+      }
+
+      if (t === 'settings') {
+        a?.addEventListener('click', async function (e) {
+          e.preventDefault();
+          // try server then fallback to local
+          let loaded = {};
+          try { const res = await fetch('http://localhost:4000/api/settings'); if (res.ok) loaded = await res.json(); } catch (e) { loaded = JSON.parse(localStorage.getItem('dashboardSettings') || '{}'); }
+          companyName.value = loaded.companyName || '';
+          notifyEmail.value = loaded.notifyEmail || 'all';
+          accentSel.value = loaded.accent || 'default';
+          mapZoom.value = loaded.mapZoom || '11';
+          pendingTopCount.value = loaded.pendingTopCount || '3';
+          if (loaded.companyLogo) { companyLogoPreview.src = loaded.companyLogo; companyLogoPreview.style.display = 'block'; brandLogo.src = loaded.companyLogo; brandLogo.style.display = 'block'; }
+          if (loaded.language) languageSel.value = loaded.language || 'en';
+          if (loaded.timezone) timezoneSel.value = loaded.timezone || 'Africa/Nairobi';
+          // open modal
+          settingsModal.classList.add('show');
+          settingsModal.setAttribute('aria-hidden', 'false');
+          if (settingsModal._trap) settingsModal._trap.deactivate();
+          settingsModal._trap = createFocusTrap(settingsModal);
+          settingsModal._trap.activate();
+        });
+      }
+
+      if (t === 'users') {
+        a?.addEventListener('click', async function (e) {
+          e.preventDefault();
+          usersModal.classList.add('show'); usersModal.setAttribute('aria-hidden', 'false');
+          setTimeout(() => { document.getElementById('userName').focus(); }, 50);
+          // load users
+          try { const res = await fetch('http://localhost:4000/api/users'); if (res.ok) { const list = await res.json(); const wrap = document.getElementById('usersList'); wrap.innerHTML = ''; list.forEach(u => { const d = document.createElement('div'); d.textContent = u.name + ' — ' + u.email; wrap.appendChild(d); }); } } catch (e) { console.warn('Could not load users'); }
+        });
+      }
+
+      if (t === 'messages' || t === 'messages') {
+        a?.addEventListener('click', async function (e) {
+          e.preventDefault();
+          messagesModal.classList.add('show'); messagesModal.setAttribute('aria-hidden', 'false');
+          setTimeout(() => { document.getElementById('messageText').focus(); }, 50);
+          // load messages
+          try { const res = await fetch('http://localhost:4000/api/messages'); if (res.ok) { const list = await res.json(); const wrap = document.getElementById('messagesList'); wrap.innerHTML = ''; list.forEach(m => { const d = document.createElement('div'); d.innerHTML = `<strong>${new Date(m.date).toLocaleString()}</strong><div>${m.text}</div>`; wrap.appendChild(d); }); } } catch (e) { console.warn('Could not load messages'); }
+        });
+      }
+
+      if (t === 'sign out' || t === 'signout' || t === 'sign-out') {
+        a?.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (confirm('Sign out?')) { // prefer using logout helper which clears both storages
+            try { logout(); } catch (e) {
+              localStorage.clear(); location.reload();
+            }
+          }
+
+        });
+      }
+
+      // make links navigate to sections if matching ids
+      const id = t.replace(/\s+/g, '-');
+      const target = document.getElementById(id);
+
+
+      if (target) {
+        a?.addEventListener('click', function (e) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); navLinks.forEach(x => x.classList.remove('active')); a.classList.add('active'); });
+      }
+    });
+
+    // Settings modal behaviour
+    function closeSettings() {
+      settingsModal.classList.remove('show');
+      settingsModal.setAttribute('aria-hidden', 'true');
+      settingsForm.reset();
+      companyLogoPreview.style.display = 'none';
+      settingsMessage.style.display = 'none';
+      if (settingsModal._trap) { settingsModal._trap.deactivate(); settingsModal._trap = null; }
+    }
+    settingsClose?.addEventListener('click', closeSettings);
+    settingsCancel?.addEventListener('click', closeSettings);
+    settingsModal?.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') closeSettings(); });
+
+    // keyboard shortcuts
+    document?.addEventListener('keydown', function (e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return; // ignore while typing
+      if (e.key === 's') { e.preventDefault(); settingsModal.classList.add('show'); settingsModal.setAttribute('aria-hidden', 'false'); setTimeout(() => { const f = settingsModal.querySelector('#companyName'); if (f) f.focus(); }, 50); }
+      if (e.key === 'p') { e.preventDefault(); populateSelect(); openModal({ mode: 'pay' }); }
+    });
+
+    // users/messages handlers
+    if (usersClose) usersClose?.addEventListener('click', () => { usersModal.classList.remove('show'); usersModal.setAttribute('aria-hidden', 'true'); });
+    if (usersCancel) usersCancel?.addEventListener('click', () => { usersModal.classList.remove('show'); usersModal.setAttribute('aria-hidden', 'true'); });
+    usersForm?.addEventListener('submit', async function (e) { e.preventDefault(); const name = document.getElementById('userName').value; const email = document.getElementById('userEmail').value; if (!name || !email) { showToast('Name & email required', 'error'); return; } try { const res = await fetch('http://localhost:4000/api/users', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email }) }); if (res.ok) { const u = await res.json(); const d = document.createElement('div'); d.textContent = u.name + ' — ' + u.email; usersList.appendChild(d); showToast('User added', 'success'); usersForm.reset(); fetchUsers(); } } catch (e) { showToast('Could not add user', 'error'); } });
+
+    if (messagesClose) messagesClose?.addEventListener('click', () => { messagesModal.classList.remove('show'); messagesModal.setAttribute('aria-hidden', 'true'); });
+    if (messagesCancel) messagesCancel?.addEventListener('click', () => { messagesModal.classList.remove('show'); messagesModal.setAttribute('aria-hidden', 'true'); });
+    messagesForm?.addEventListener('submit', async function (e) { e.preventDefault(); const text = document.getElementById('messageText').value; if (!text) { showToast('Message cannot be empty', 'error'); return; } try { const res = await fetch('http://localhost:4000/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) }); if (res.ok) { const m = await res.json(); const d = document.createElement('div'); d.innerHTML = `<strong>${new Date(m.date).toLocaleString()}</strong><div>${m.text}</div>`; messagesList.prepend(d); messagesForm.reset(); showToast('Message sent', 'success'); } } catch (e) { showToast('Could not send message', 'error'); } });
+
+    // company logo preview
+    if (companyLogo) {
+      companyLogo?.addEventListener('change', function () {
+        const file = this.files && this.files[0];
+        if (!file) { companyLogoPreview.style.display = 'none'; return; }
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          companyLogoPreview.src = ev.target.result;
+          companyLogoPreview.style.display = 'block';
+          brandLogo.src = ev.target.result;
+          brandLogo.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Save settings (tries server, falls back to localStorage)
+    settingsForm?.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (pw.value || pwConfirm.value) {
+        if (pw.value !== pwConfirm.value) { settingsMessage.style.display = 'block'; settingsMessage.textContent = 'Passwords do not match'; settingsMessage.style.color = 'crimson'; return; }
+      }
+
+      const settings = {
+        companyName: companyName.value,
+        companyLogo: companyLogoPreview.src || '',
+        language: languageSel.value || 'en',
+        timezone: timezoneSel.value || 'Africa/Nairobi',
+        notifyEmail: notifyEmail.value,
+        accent: accentSel.value,
+        mapZoom: mapZoom.value,
+        pendingTopCount: pendingTopCount.value || '3'
+      };
+
+      // try save to server
+      try {
+        const res = await fetch('http://localhost:4000/api/settings', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings)
+        });
+        if (!res.ok) throw new Error('Server returned ' + res.status);
+        const data = await res.json();
+        localStorage.setItem('dashboardSettings', JSON.stringify(data));
+        settingsMessage.style.display = 'block'; settingsMessage.style.color = 'green'; settingsMessage.textContent = 'Settings saved to server';
+        liveRegion.textContent = 'Settings saved to server';
+      } catch (err) {
+        localStorage.setItem('dashboardSettings', JSON.stringify(settings));
+        settingsMessage.style.display = 'block'; settingsMessage.style.color = 'orange'; settingsMessage.textContent = 'Saved locally (server unavailable)';
+        liveRegion.textContent = 'Settings saved locally';
+      }
+
+      // keep in-memory setting and refresh pending list
+      window._topPendingCount = Number(settings.pendingTopCount || 3);
+      try { renderPendingList(); } catch (e) { }
+
+      // Apply accent and brand
+      document.body.classList.remove('accent-green', 'accent-orange');
+      if (accentSel.value === 'green') document.body.classList.add('accent-green');
+      if (accentSel.value === 'orange') document.body.classList.add('accent-orange');
+
+      brandNameEl.textContent = companyName.value || '';
+      if (companyLogoPreview.src) { brandLogo.src = companyLogoPreview.src; brandLogo.style.display = 'block'; }
+
+      setTimeout(() => { closeSettings(); }, 800);
+    });
+
+    // apply saved settings on load (try server first)
+    async function applySaved() {
+      let applied = false;
+      try {
+        const res = await fetch('http://localhost:4000/api/settings');
+        if (res.ok) {
+          const server = await res.json();
+          // apply server settings
+          if (server.accent) { document.body.classList.remove('accent-green', 'accent-orange'); if (server.accent === 'green') document.body.classList.add('accent-green'); if (server.accent === 'orange') document.body.classList.add('accent-orange'); }
+          if (server.mapZoom) { try { map.setZoom(Number(server.mapZoom)); } catch (e) { } }
+          if (server.companyName) { brandNameEl.textContent = server.companyName; companyName.value = server.companyName; }
+          if (server.companyLogo) { companyLogoPreview.src = server.companyLogo; companyLogoPreview.style.display = 'block'; brandLogo.src = server.companyLogo; brandLogo.style.display = 'block'; }
+          if (server.language) languageSel.value = server.language;
+          if (server.timezone) timezoneSel.value = server.timezone;
+          if (server.pendingTopCount) { window._topPendingCount = Number(server.pendingTopCount); if (pendingTopCount) pendingTopCount.value = String(server.pendingTopCount); }
+          applied = true;
+        }
+      } catch (e) { }
+      if (!applied) {
+        const saved = JSON.parse(localStorage.getItem('dashboardSettings') || '{}');
+        if (saved && saved.accent) {
+          if (saved.accent === 'green') document.body.classList.add('accent-green');
+        }
+        if (saved && saved.pendingTopCount) { window._topPendingCount = Number(saved.pendingTopCount); if (pendingTopCount) pendingTopCount.value = String(saved.pendingTopCount); } if (saved.accent === 'orange') document.body.classList.add('accent-orange');
+      }
+      if (saved && saved.mapZoom) {
+        try { map.setZoom(Number(saved.mapZoom)); } catch (e) { }
+      }
+      if (saved && saved.companyName) { brandNameEl.textContent = saved.companyName; companyName.value = saved.companyName; }
+      if (saved && saved.companyLogo) { companyLogoPreview.src = saved.companyLogo; companyLogoPreview.style.display = 'block'; brandLogo.src = saved.companyLogo; brandLogo.style.display = 'block'; }
+      if (saved && saved.language) languageSel.value = saved.language;
+      if (saved && saved.timezone) timezoneSel.value = saved.timezone;
+    }
+
+    // load statements & users after applying settings (e.g., map zoom, accent)
+    fetchStatements();
+    fetchUsers();
+
+    // KPI click filters
+
+    // --- User management helpers ---
+    async function fetchUsers() {
+      try {
+        const res = await fetch('http://localhost:4000/api/users');
+        if (!res.ok) throw new Error('Failed');
+        const list = await res.json();
+        renderUsers(list);
+        // also populate users modal list
+        try { const wrap = document.getElementById('usersList'); wrap.innerHTML = ''; list.forEach(u => { const d = document.createElement('div'); d.textContent = u.name + ' — ' + u.email; wrap.appendChild(d); }); } catch (e) { }
+      } catch (e) { console.warn('Could not load users'); }
+    }
+
+    function renderUsers(list) {
+      const wrap = document.getElementById('usersListMain'); wrap.innerHTML = '';
+      list.forEach(u => {
+        const div = document.createElement('div');
+        div.className = 'user-row';
+        div.innerHTML = `<strong>${u.name}</strong> <div class="muted">${u.email}</div><div style="margin-top:6px;"><button class="btn btn-small btn-view-statements" data-id="${u.id}">View Statements</button> <button class="btn btn-small btn-pay-user" data-id="${u.id}" data-name="${u.name}">Make Payment</button></div>`;
+        wrap.appendChild(div);
+      });
+    }
+
+    // Handle user list actions (delegated)
+    const usersMain = document.getElementById('usersListMain');
+    if (usersMain) {
+      usersMain?.addEventListener('click', function (e) {
+        const btn = e.target; if (!btn) return;
+        if (btn.classList.contains('btn-view-statements')) {
+          const uid = btn.dataset.id; fetchStatements(uid);
+        } else if (btn.classList.contains('btn-pay-user')) {
+          const uid = btn.dataset.id; const name = btn.dataset.name;
+          fetchStatements(uid).then(() => { populateSelect(); document.getElementById('stmtDesc').value = 'Payment for ' + name; modal._userId = uid; openModal({ mode: 'pay' }); });
+        }
+      });
+    }
+
+    const addUserBtn = document.getElementById('addUserBtn');
+    if (addUserBtn) addUserBtn?.addEventListener('click', function () { usersModal.classList.add('show'); usersModal.setAttribute('aria-hidden', 'false'); setTimeout(() => document.getElementById('userName').focus(), 50); });
+
+    const clearUserFilter = document.getElementById('clearUserFilter');
+    if (clearUserFilter) clearUserFilter?.addEventListener('click', function () { fetchStatements(); showToast('Showing all statements'); });
+    document.querySelectorAll('.stat-card[data-kpi]').forEach(card => {
+      card?.addEventListener('click', function () {
+        const k = this.getAttribute('data-kpi');
+        if (k === 'leaks') {
+          // simple filter: show only statements with 'leak' in description or 'Overdue'
+          document.querySelectorAll('#statementBody tr').forEach(r => {
+            const text = r.textContent.toLowerCase();
+            r.style.display = (text.includes('leak') || text.includes('overdue')) ? '' : 'none';
+          });
+          showToast('Filtered to leak/overdue statements');
+        } else if (k === 'customers') {
+          // show all
+          document.querySelectorAll('#statementBody tr').forEach(r => r.style.display = '');
+          showToast('Showing all statements');
+        }
+      });
+    });
+
+
+
+    // ========== Accessibility Enhancements ==========
+    const nav = document.getElementById('main-nav');
+    const navToggle = document.getElementById('navToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const mainContent = document.getElementById('maincontent');
+
+    // Ensure nav has role/label (defensive)
+    if (nav) { nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', nav.getAttribute('aria-label') || 'Main navigation'); }
+
+    // Add aria-labels to links from their title text and enable keyboard navigation
+    if (nav) {
+      const links = Array.from(nav.querySelectorAll('a'));
+      // mark the list as a menu for assistive tech
+      const navList = nav.querySelector('ul[role="menu"]');
+      if (navList) { navList.setAttribute('aria-label', 'Main navigation menu'); navList.setAttribute('aria-orientation', 'vertical'); }
+
+      // helper to set the active/current menu item
+      function setActiveNavItem(el) {
+        links.forEach(x => { x.classList.remove('active'); x.removeAttribute('aria-current'); });
+        if (el) { el.classList.add('active'); el.setAttribute('aria-current', 'page'); }
+      }
+
+      links.forEach((a, i) => {
+        const titleEl = a.querySelector('.title');
+        const label = (titleEl && titleEl.textContent.trim()) || a.textContent.trim();
+        if (label) a.setAttribute('aria-label', label);
+        a.setAttribute('tabindex', '0');
+        a.setAttribute('role', 'menuitem');
+
+        // set initial active to Home if none present
+        if (!nav.querySelector('[aria-current]') && (label && label.toLowerCase() === 'home')) setActiveNavItem(a);
+
+        // arrow/home/end navigation support
+        a?.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+          if (e.key === 'ArrowUp') { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+          if (e.key === 'Home') { e.preventDefault(); links[0].focus(); }
+          if (e.key === 'End') { e.preventDefault(); links[links.length - 1].focus(); }
+          // spacebar activates link (for consistent keyboard behavior)
+          if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); a.click(); }
+        });
+
+        // unify click behavior to set aria-current and active class
+        a?.addEventListener('click', function (e) {
+          // preserve existing click handlers set elsewhere
+          setActiveNavItem(a);
+          // if this is payments, ensure the badge is described properly
+          try { const badge = document.getElementById('paymentsBadge'); if (badge && badge.textContent.trim()) badge.setAttribute('aria-label', badge.textContent + ' pending payments'); } catch (e) { }
+          // auto-close nav on small screens after selection
+          if (window.matchMedia('(max-width: 768px)').matches && nav) {
+            nav.classList.add('closed'); nav.classList.remove('open'); updateToggleState();
+          }
+        });
+      });
+    }
+
+    // Toggle behaviour: make the menu button open/close the navigation accessibly
+    function updateToggleState() {
+      const closed = nav && nav.classList.contains('closed');
+      if (navToggle) {
+        navToggle.setAttribute('aria-expanded', String(!closed));
+        navToggle.setAttribute('aria-pressed', String(!closed));
+        navToggle.setAttribute('aria-label', closed ? 'Open navigation' : 'Close navigation');
+        const icon = navToggle.querySelector('ion-icon');
+        if (icon) icon.setAttribute('name', closed ? 'menu-outline' : 'close-outline');
+      }
+      if (nav) nav.setAttribute('aria-hidden', closed ? 'true' : 'false');
+      // show overlay when nav is open on small screens
+      if (navOverlay) {
+        if (nav && nav.classList.contains('open') && window.matchMedia('(max-width: 768px)').matches) {
+          navOverlay.classList.add('show'); navOverlay.setAttribute('aria-hidden', 'false');
+        } else {
+          navOverlay.classList.remove('show'); navOverlay.setAttribute('aria-hidden', 'true');
+        }
+      }
+    }
+
+    if (navToggle) {
+      // click toggles closed state (full hide/show). Use .active for compact mode still available.
+      navToggle?.addEventListener('click', function () {
+        if (!nav) return;
+        const wasClosed = nav.classList.contains('closed');
+        if (wasClosed) {
+          // open
+          nav.classList.remove('closed');
+          // on mobile, ensure explicit open class for overlay
+          if (window.matchMedia('(max-width: 768px)').matches) nav.classList.add('open');
+          // move focus into the nav
+          const first = nav.querySelector('a'); if (first) { first.focus(); }
+        } else {
+          // close
+          nav.classList.add('closed');
+          nav.classList.remove('open');
+          navToggle.focus();
+        }
+        updateToggleState();
+      });
+
+      // keyboard: Enter or Space triggers toggle
+      navToggle?.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navToggle.click(); }
+      });
+
+      // initialize state (start open; on small screens start closed)
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        nav.classList.add('closed'); nav.classList.remove('open');
+      } else {
+        nav.classList.remove('closed');
+      }
+      updateToggleState();
+
+      // overlay click closes nav on mobile
+      if (navOverlay) {
+        navOverlay?.addEventListener('click', function () { if (!nav) return; nav.classList.add('closed'); nav.classList.remove('open'); updateToggleState(); });
+      }
+
+      // close nav on Escape key
+      document?.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          if (nav && !nav.classList.contains('closed')) {
+            nav.classList.add('closed'); nav.classList.remove('open'); updateToggleState(); navToggle.focus();
+          }
+        }
+      });
+
+      // ensure overlay/state responds to viewport changes
+      window?.addEventListener('resize', function () {
+        if (!nav) return;
+        if (window.matchMedia('(max-width: 768px)').matches) {
+          if (!nav.classList.contains('closed')) nav.classList.add('open');
+        } else {
+          nav.classList.remove('open');
+          nav.classList.remove('closed');
+        }
+        updateToggleState();
+      });
+    }
+
+    // Make tooltips keyboard accessible if present
+    document.querySelectorAll('.navigation ul li').forEach(li => {
+      const a = li.querySelector('a');
+      const t = li.querySelector('.tooltip');
+      if (a && t) {
+        t.setAttribute('aria-hidden', 'true');
+        a?.addEventListener('focus', () => { t.classList.add('visible'); t.setAttribute('aria-hidden', 'false'); });
+        a?.addEventListener('blur', () => { t.classList.remove('visible'); t.setAttribute('aria-hidden', 'true'); });
+      }
+    });
+
+
+  </script>
+
+  <!-- ============== ionicons ============= -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+  </div>
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+      btn?.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.classList.remove('active');
+          b.classList.replace('btn-primary', 'btn-outline');
+        });
+
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        btn.classList.replace('btn-outline', 'btn-primary');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+    // ===== FIX PAYMENTS LINK =====
+// Remove all existing listeners and add a clean one
+const paymentsLink = document.querySelector('a[href="#"] .title:contains("Payments")')?.closest('a');
+// Alternative selector if above fails
+const paymentsLinkAlt = document.querySelector('.navigation ul li a span.title');
+let paymentsAnchor = null;
+
+// Find the actual Payments anchor
+document.querySelectorAll('.navigation ul li a').forEach(link => {
+  const title = link.querySelector('.title');
+  if (title && title.textContent.trim() === 'Payments') {
+    paymentsAnchor = link;
+  }
+});
+
+if (paymentsAnchor) {
+  // Clone and replace to remove all existing listeners
+  const newPaymentsLink = paymentsAnchor.cloneNode(true);
+  paymentsAnchor.parentNode.replaceChild(newPaymentsLink, paymentsAnchor);
+  
+  // Add fresh click handler
+  newPaymentsLink.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Open payment modal
+    if (typeof populateSelect === 'function') {
+      populateSelect();
+    }
+    
+    if (typeof openModal === 'function') {
+      openModal({ mode: 'pay' });
+    } else {
+      // Fallback if openModal not defined
+      const modal = document.getElementById('paymentModal');
+      if (modal) {
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+    }
+    
+    console.log('Payments clicked - modal should open');
+  });
+  
+  console.log('Payments link fixed!');
+}
+  </script>
+
+
+
+</body>
+
+</html>

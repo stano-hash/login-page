@@ -1,0 +1,48 @@
+{
+  "users": [
+    {
+      "id": "admin1",
+      "username": "admin",
+      "password": "$2a$10$YnlpDix5ldcYfHQ8leJ78OqrDyAKDVtfaUQXMivTvJ0RFfISCS.TG",
+      "name": "Admin User",
+      "email": "admin@example.com",
+      "phone": "+254700000000",
+      "role": "admin",
+      "createdAt": "2026-02-18T09:47:25.979Z"
+    }
+  ],
+  "otps": [],
+  "statements": [
+    {
+      "id": "stmt_1",
+      "userId": "user1",
+      "date": "2025-01-28",
+      "description": "Water Bill - January",
+      "amount": "KES 2,450",
+      "status": "Pending",
+      "lat": -1.286389,
+      "lng": 36.817223
+    },
+    {
+      "id": "stmt_2",
+      "userId": "user1",
+      "date": "2025-01-15",
+      "description": "Service Charge",
+      "amount": "KES 750",
+      "status": "Overdue",
+      "lat": -1.2921,
+      "lng": 36.8219
+    }
+  ],
+  "payments": [],
+  "messages": [
+    {
+      "id": "msg_1",
+      "text": "Welcome to the dashboard!",
+      "userId": "admin1",
+      "userName": "Admin",
+      "date": "2026-02-18T09:47:25.980Z"
+    }
+  ],
+  "settings": []
+}
